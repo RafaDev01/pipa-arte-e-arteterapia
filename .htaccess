@@ -1,0 +1,60 @@
+# Pipa | regras para a hospedagem (Apache/LiteSpeed da Hostinger)
+
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType text/vtt .vtt
+AddType application/manifest+json .webmanifest
+AddCharset utf-8 .txt
+
+# Não listar pastas
+Options -Indexes
+
+# Endereço único (sem www, sem /index.html e em HTTPS).
+# DESCOMENTE só depois que o SSL do domínio estiver ativo na Hostinger; antes disso o site sai do ar.
+# Depois confira: curl -I http://DOMINIO/  e  curl -I https://DOMINIO/index.html  devem responder 301 para https://DOMINIO/
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+#   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+#   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+#   RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [L,R=301]
+#   RewriteCond %{HTTPS} !=on
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Arquivos do repositório que não fazem parte do site
+<FilesMatch "^(README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+
+# Segurança básica
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Compressão de texto
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/manifest+json text/vtt text/plain application/xml
+</IfModule>
+
+# Cache: arquivos que quase nunca mudam ficam guardados no navegador
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/x-icon "access plus 6 months"
+  ExpiresByType image/vnd.microsoft.icon "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 6 months"
+  ExpiresByType text/vtt "access plus 1 week"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

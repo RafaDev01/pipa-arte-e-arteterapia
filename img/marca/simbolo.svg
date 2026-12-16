@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 843" width="928" height="843">
+  <defs>
+    <linearGradient id="simbolo-rosa" gradientUnits="userSpaceOnUse" x1="463.6" y1="109.8" x2="333.2" y2="632.5">
+      <stop offset="0" stop-color="#B889A4" stop-opacity="0"/>
+      <stop offset=".141" stop-color="#B889A4"/>
+      <stop offset=".495" stop-color="#AA136C"/>
+      <stop offset="1" stop-color="#661A57"/>
+    </linearGradient>
+  </defs>
+  <path class="s-escuro" fill="#190633" pathLength="1" d="M463.6 8.1 L782.3 591.8 L463.6 835.1 L202.1 635.4 L150.4 730.1 L93.2 686.4 L293.8 319 L342.7 377.9 L236.5 572.3 L463.6 745.6 L690.6 572.3 L463.6 156.5 L391.5 288.5 L342.7 229.5Z"/>
+  <path class="s-rosa" fill="url(#simbolo-rosa)" fill-rule="evenodd" pathLength="1" d="M263.4 152.4 L463.6 394 L533.6 309.5 L570.2 376.6 L509.7 449.6 L619.4 582 L463.6 700.9 L307.8 582 L417.4 449.6 L275.6 278.4 L99.1 601.5 L118.2 616.1 L83.7 679.2 L7.6 621Z M463.6 505.3 L517.5 570.4 L463.6 611.6 L409.6 570.4Z"/>
+  <path class="s-rosa" fill="url(#simbolo-rosa)" pathLength="1" d="M663.7 152.4 L919.6 621 L691 795.5 L656.6 732.4 L828 601.5 L651.6 278.4 L635.3 298 L598.7 230.9Z"/>
+  <path class="s-rosa" fill="url(#simbolo-rosa)" pathLength="1" d="M194.4 674.3 L270.5 732.4 L236.1 795.5 L159.9 737.3Z"/>
+</svg>

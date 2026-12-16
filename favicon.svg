@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="pipa-rosa" gradientUnits="userSpaceOnUse" x1="600" y1="288.2" x2="469.7" y2="810.9">
+      <stop offset="0" stop-color="#B889A4" stop-opacity="0"/>
+      <stop offset=".141" stop-color="#B889A4"/>
+      <stop offset=".495" stop-color="#AA136C"/>
+      <stop offset="1" stop-color="#661A57"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" rx="264" fill="#240A41"/>
+  <path fill="#FFFFFF" d="M600 186.5 L918.7 770.2 L600 1013.5 L338.5 813.8 L286.8 908.4 L229.6 864.8 L430.3 497.3 L479.1 556.3 L373 750.7 L600 924 L827 750.7 L600 334.9 L528 466.8 L479.1 407.9Z"/>
+  <path fill="url(#pipa-rosa)" fill-rule="evenodd" d="M399.8 330.8 L600 572.4 L670 487.9 L706.7 555 L646.1 628 L755.8 760.4 L600 879.3 L444.2 760.4 L553.9 628 L412 456.8 L235.5 779.9 L254.6 794.5 L220.2 857.5 L144 799.4Z M600 683.7 L654 748.8 L600 790 L546 748.8Z"/>
+  <path fill="url(#pipa-rosa)" d="M800.2 330.8 L1056 799.4 L827.5 973.9 L793 910.8 L964.5 779.9 L788 456.8 L771.7 476.4 L735.1 409.3Z"/>
+  <path fill="url(#pipa-rosa)" d="M330.8 852.6 L407 910.8 L372.5 973.9 L296.4 915.7Z"/>
+</svg>

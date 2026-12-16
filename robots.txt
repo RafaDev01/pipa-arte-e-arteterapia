@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# DOMÍNIO PROVISÓRIO: troque pelo domínio definitivo (também no index.html e no sitemap.xml)
+Sitemap: https://pipa.oseuprofissional.com.br/sitemap.xml
