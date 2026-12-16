@@ -204,20 +204,6 @@
       onde: form.querySelector('#f-onde'),
       mensagem: form.querySelector('#f-mensagem')
     };
-    var obrigatorios = [campos.servico];
-
-    function marcarErro(campo, comErro) {
-      var erro = document.getElementById(campo.getAttribute('aria-describedby'));
-      if (comErro) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
-      if (erro) erro.hidden = !comErro;
-    }
-
-    obrigatorios.forEach(function (campo) {
-      campo.addEventListener(campo.tagName === 'SELECT' ? 'change' : 'input', function () {
-        if (campo.value.trim()) marcarErro(campo, false);
-      });
-    });
-
     aoEscolherAba(function (escolha) {
       var servico = escolha.aba.getAttribute('data-servico');
       if (servico && !campos.servico.value) campos.servico.value = servico;
@@ -225,21 +211,15 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var primeiroErro = null;
-      obrigatorios.forEach(function (campo) {
-        var vazio = !campo.value.trim();
-        marcarErro(campo, vazio);
-        if (vazio && !primeiroErro) primeiroErro = campo;
-      });
-      if (primeiroErro) { primeiroErro.focus(); return; }
-
+      /* Nenhum campo é obrigatório: vai só o que a pessoa preencheu */
       var linhas = ['Olá, Pipa! Vim pelo seu site.'];
       if (campos.nome.value.trim()) linhas.push('Nome: ' + campos.nome.value.trim());
-      linhas.push('Procuro: ' + campos.servico.value);
+      if (campos.servico.value) linhas.push('Procuro: ' + campos.servico.value);
       if (campos.quando.value.trim()) linhas.push('Para quando: ' + campos.quando.value.trim());
       if (campos.onde.value.trim()) linhas.push('Onde e para quem: ' + campos.onde.value.trim());
       if (campos.mensagem.value.trim()) linhas.push('Mensagem: ' + campos.mensagem.value.trim());
 
+      if (linhas.length === 1) linhas = ['Olá, Pipa! Vi seu site e quero conversar com você.'];
       var url = linkWhats(linhas.join('\n'));
       var janela = window.open(url, '_blank');
       if (janela) janela.opener = null; else window.location.href = url;

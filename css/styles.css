@@ -394,6 +394,28 @@ h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
   .citacao { justify-self: end; }
 }
 
+/* ---------- Maquiagem (camarim: espelho com lâmpadas) ---------- */
+.maquiagem__grade { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; margin-bottom: clamp(40px, 5vw, 64px); }
+.maquiagem__texto > p { max-width: 32rem; }
+.maquiagem .etiquetas { margin-top: 1.6rem; }
+.camarim {
+  --lampada: radial-gradient(circle, #fff6df 0 3.5px, rgba(255, 214, 150, .5) 4.5px, transparent 10px);
+  position: relative; justify-self: center; width: min(340px, 76vw); padding: 24px;
+  border-radius: 16px; background: linear-gradient(160deg, #3b1752, #1d0a2e);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85), inset 0 0 0 2px rgba(246, 198, 220, .14);
+}
+.camarim::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: var(--lampada) top / 24px 24px, var(--lampada) bottom / 24px 24px,
+              var(--lampada) left / 24px 24px, var(--lampada) right / 24px 24px;
+  background-repeat: space no-repeat, space no-repeat, no-repeat space, no-repeat space;
+}
+.camarim__foto { position: relative; z-index: 1; aspect-ratio: auto; border-radius: 6px; }
+.camarim__foto img { height: auto; }
+@media (min-width: 960px) {
+  .maquiagem__grade { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
+
 /* ---------- Sobre ---------- */
 .sobre__grade { display: grid; gap: clamp(44px, 6vw, 80px); }
 .sobre__abertura { font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.5; font-weight: 500; color: var(--noite); }
@@ -524,10 +546,10 @@ h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
   border-radius: 18px; padding: clamp(22px, 3vw, 36px);
   box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .65);
 }
-.formulario__titulo { font-weight: 850; font-stretch: 70%; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.1rem); line-height: 1; margin-bottom: 1.2rem; padding-right: clamp(96px, 12vw, 150px); }
+.formulario__titulo { font-weight: 850; font-stretch: 70%; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.1rem); line-height: 1; margin-bottom: .5rem; padding-right: clamp(96px, 12vw, 150px); }
+.formulario .formulario__aviso { margin-bottom: 1.2rem; padding-right: clamp(96px, 12vw, 150px); color: var(--tinta-suave); font-size: .95rem; }
 .campo { margin-bottom: 1rem; }
 .campo label { display: block; font-weight: 700; font-stretch: 88%; margin-bottom: .35rem; }
-.campo__opcional { font-weight: 400; color: var(--tinta-suave); }
 .campo input, .campo select, .campo textarea {
   width: 100%; min-height: 50px; padding: .7rem .9rem;
   background: #fffbfd; border: 2px solid #e3cbda; border-radius: 10px;
@@ -540,14 +562,11 @@ h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 }
 .campo input::placeholder, .campo textarea::placeholder { color: #76627e; }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--rosa); box-shadow: 0 0 0 4px rgba(223, 11, 117, .2); }
-.campo [aria-invalid="true"] { border-color: var(--rosa-escuro); }
-.campo__erro { margin-top: .4rem; color: var(--rosa-escuro); font-size: .93rem; font-weight: 600; }
 .campo--duplo { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; }
 .formulario .botao { margin-top: .4rem; }
 .formulario__nota { margin-top: .85rem; font-size: .9rem; text-align: center; }
 .formulario .formulario__nota { color: var(--tinta-suave); }
-.formulario .campo__erro { color: var(--rosa-escuro); }
-@media (max-width: 959.98px) {
+.formulario @media (max-width: 959.98px) {
   .contato__adesivo { top: -50px; right: -2px; }
 }
 @media (min-width: 960px) {
@@ -667,3 +686,6 @@ html.lightbox-aberto { overflow: hidden; }
   .secao--noite, .secao--breu, .abertura { background: #fff !important; color: #000 !important; }
   .js [data-entra], .js .pipa { opacity: 1 !important; transform: none !important; }
 }
+
+/* Aba "Infantil" da maquiagem: só 3 fotos, então a faixa fica mais estreita para manter a escala das outras abas */
+@media (min-width: 760px) { #painel-maq-infantil .galeria { max-width: 620px; } }
