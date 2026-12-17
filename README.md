@@ -19,7 +19,7 @@ Na pasta do site: `python -m http.server 8765` e abra http://127.0.0.1:8765/
 ## Antes de publicar
 
 - **WhatsApp:** o número fica na constante `WHATSAPP` no topo de `js/main.js` e também nos links do `index.html` (busque `5511970548380`).
-- **Domínio:** troque `https://pipa.oseuprofissional.com.br` no `index.html`, no `robots.txt`, no `sitemap.xml` e no `llms.txt`.
+- **Domínio:** `https://maepipaartesearteterapia.oseuprofissional.com.br` (aparece no `index.html`, no `robots.txt`, no `sitemap.xml` e no `llms.txt`).
 
 ## Publicação
 
